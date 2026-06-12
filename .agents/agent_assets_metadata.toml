@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "yyM3A7lJBnS8rxt9Ww7bt"
+uri = "file://mock_cloud_data.zip"
+type = "unspecified"
+title = "mock_cloud_data.zip"
