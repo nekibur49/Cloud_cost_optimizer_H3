@@ -1,0 +1,28 @@
+You are an expert Full-Stack Cloud Engineer and Security Specialist. I need you to build a secure, fully functional local web application prototype for a "Predictive Cloud Cost Optimizer" dashboard entirely within this Replit workspace. 
+
+Because we do not have live AWS infrastructure access, the application will process an uploaded ZIP file containing mock AWS environment data, parse it securely in memory, analyze resource wastage, and render actionable solutions alongside copyable remediation scripts.
+
+Please implement the complete codebase, install necessary packages, and configure the server to run locally using the following explicit requirements:
+
+### 1. Technology Stack & Project Structure
+* **Backend:** Node.js with Express (or Python with Flask/FastAPI—choose whichever fits best for a quick setup in Replit). It must include built-in route handlers for file uploads and in-memory ZIP extraction.
+* **Frontend:** A clean, modern dashboard UI using standard HTML5, Tailwind CSS (via CDN), and vanilla JavaScript. Integrate Chart.js (via CDN) to render an interactive "Wasted vs. Optimized" spending cost chart.
+* **No Live LLM APIs:** To ensure the project runs immediately and stays cost-free, do not use external APIs (like OpenAI or live Gemini endpoints). Instead, simulate the predictive LLM analysis engine locally using a robust, rule-based template logic embedded directly within your backend server script.
+
+### 2. Feature & Workflow Requirements
+Please programmatically implement the following core features:
+* **Automated Mock Data Generator:** Include a prominent UI button labeled "Generate Sample Mock Data". When clicked, it should programmatically bundle and download a secure `mock_cloud_data.zip` file containing:
+  - `ec2_metrics.json`: Simulating EC2 instances running continuously with < 5% average CPU utilization.
+  - `ebs_volumes.json`: Listing unattached volumes with an "available" status.
+  - `s3_inventory.csv`: Detailing buckets containing large, unaccessed objects over 180 days old.
+* **Secure ZIP Parser & Upload Zone:** A drag-and-drop file upload zone on the frontend dashboard. When a user uploads the mock ZIP file, the backend must process the archive, validate file extension types to prevent malicious code injection, and extract the JSON/CSV strings.
+* **Wastage & Resolution Engine:** The local backend analysis logic must process the files and return a JSON payload detailing:
+  - Estimated monthly dollar wastage per resource.
+  - A clear explanation explaining why the resource is classified as a waste pattern.
+  - An "Actionable Fix" panel showing the exact, copyable automation script (e.g., standard AWS CLI commands like `aws ec2 terminate-instances --instance-ids ...` or clean Terraform configuration blocks) to fix the issue.
+* **Security & HTTPS Protocol:** Since Replit automatically manages HTTPS previews for its workspaces through its reverse proxy, ensure the backend server listens on host `0.0.0.0` and port `3000` (or the Replit default environment port). Write clean code that properly secures data streams and handles file processing purely in-memory (without writing sensitive mock files permanently to the disk workspace).
+
+### 3. Execution Instructions for the Replit Agent
+1. **Scaffold the Workspace:** Create a structured directory (e.g., `server.js` or `main.py` for the backend, and a `public/` directory containing `index.html`, `style.css`, and `app.js`).
+2. **Install Dependencies:** Automatically initialize and update `package.json` (or `requirements.txt`) and run the necessary install commands in the Replit shell environment.
+3. **Run the App:** Provide the precise entry point configuration so that clicking Replit's big "Run" button successfully spins up the server and displays the secure application frontend in the Webview panel.

@@ -1,15 +1,16 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Cloud Cost Optimizer API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: optimizer
+    description: Cloud cost optimization operations
 paths:
   /healthz:
     get:
@@ -24,6 +25,21 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /optimizer/summary:
+    get:
+      operationId: getOptimizationSummary
+      tags: [optimizer]
+      summary: Get optimization summary stats
+      description: Returns top-level summary of potential savings
+      responses:
+        "200":
+          description: Summary data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OptimizationSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +50,125 @@ components:
       required:
         - status
 
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    WastageItem:
+      type: object
+      properties:
+        id:
+          type: string
+        resourceType:
+          type: string
+          enum: [EC2, EBS, S3]
+        resourceId:
+          type: string
+        region:
+          type: string
+        monthlyWasteCost:
+          type: number
+        reason:
+          type: string
+        severity:
+          type: string
+          enum: [low, medium, high, critical]
+        fixScript:
+          type: string
+        fixType:
+          type: string
+          enum: [aws-cli, terraform]
+        recommendation:
+          type: string
+      required:
+        - id
+        - resourceType
+        - resourceId
+        - region
+        - monthlyWasteCost
+        - reason
+        - severity
+        - fixScript
+        - fixType
+        - recommendation
+
+    CostBreakdown:
+      type: object
+      properties:
+        ec2:
+          type: number
+        ebs:
+          type: number
+        s3:
+          type: number
+      required:
+        - ec2
+        - ebs
+        - s3
+
+    AnalysisReport:
+      type: object
+      properties:
+        totalMonthlyWaste:
+          type: number
+        totalOptimizedCost:
+          type: number
+        totalCurrentCost:
+          type: number
+        resourcesAnalyzed:
+          type: integer
+        wasteItems:
+          type: array
+          items:
+            $ref: "#/components/schemas/WastageItem"
+        breakdown:
+          $ref: "#/components/schemas/CostBreakdown"
+        analyzedAt:
+          type: string
+      required:
+        - totalMonthlyWaste
+        - totalOptimizedCost
+        - totalCurrentCost
+        - resourcesAnalyzed
+        - wasteItems
+        - breakdown
+        - analyzedAt
+
+    OptimizationSummary:
+      type: object
+      properties:
+        totalSavingsAvailable:
+          type: number
+        resourcesAtRisk:
+          type: integer
+        topWasteCategory:
+          type: string
+          enum: [EC2, EBS, S3]
+        estimatedAnnualSavings:
+          type: number
+        severityBreakdown:
+          type: object
+          properties:
+            critical:
+              type: integer
+            high:
+              type: integer
+            medium:
+              type: integer
+            low:
+              type: integer
+          required:
+            - critical
+            - high
+            - medium
+            - low
+      required:
+        - totalSavingsAvailable
+        - resourcesAtRisk
+        - topWasteCategory
+        - estimatedAnnualSavings
+        - severityBreakdown
